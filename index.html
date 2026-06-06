@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NurseWay.pk — Pakistan's #1 free nursing education platform. BSN admissions, study notes, past papers, syllabus and more for nursing students.">
+<title>NurseWay.pk — Pakistan's #1 Nursing Education Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0F6E56;--tm:#1D9E75;--tl:#E1F5EE;--tp:#F0FAF6;
+  --amb:#BA7517;--aml:#FAEEDA;--amm:#EF9F27;
+  --navy:#042C53;--nvl:#E6F1FB;
+  --red:#C0392B;--redl:#FDECEA;
+  --bg:#F5F8F6;--white:#fff;
+  --text:#1A2E25;--ts:#4A6356;--border:#D4E8DC;
+  --sh:0 2px 12px rgba(15,110,86,.08);
+  --shl:0 6px 28px rgba(15,110,86,.13);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* TICKER */
+.ticker{background:var(--navy);color:#fff;font-size:12px;padding:7px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:tick 35s linear infinite}
+.ticker-inner span{margin-right:50px;opacity:.88}
+.ticker-inner span::before{content:'●';color:var(--amm);margin-right:8px;font-size:7px;vertical-align:middle}
+@keyframes tick{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1.5px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(15,110,86,.06)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer}
+.logo-box{width:38px;height:38px;background:var(--teal);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.logo-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;color:var(--teal);line-height:1.1}
+.logo-name .pk{color:var(--amb)}
+.logo-sub{font-size:9.5px;color:var(--ts);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links button{background:none;border:none;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:var(--ts);padding:6px 11px;border-radius:7px;cursor:pointer;transition:all .18s}
+.nav-links button:hover,.nav-links button.active{background:var(--tl);color:var(--teal)}
+.nav-links .nav-prem{background:var(--amm);color:#fff!important;padding:7px 14px!important}
+.nav-links .nav-prem:hover{background:var(--amb)!important}
+.hamburger{display:none;background:none;border:none;font-size:22px;cursor:pointer;color:var(--teal)}
+.mobile-menu{display:none;background:var(--white);border-bottom:1.5px solid var(--border);padding:12px 20px}
+.mobile-menu.open{display:block}
+.mobile-menu button{display:block;width:100%;text-align:left;background:none;border:none;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:var(--ts);padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:3px}
+.mobile-menu button:hover{background:var(--tl);color:var(--teal)}
+
+/* ── HOME PAGE ── */
+.hero{background:var(--white);padding:52px 20px 44px;text-align:center;border-bottom:1.5px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:340px;height:340px;background:radial-gradient(circle,rgba(29,158,117,.07) 0%,transparent 70%);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-50px;left:-50px;width:260px;height:260px;background:radial-gradient(circle,rgba(239,159,39,.06) 0%,transparent 70%);border-radius:50%}
+.hero-badge{display:inline-flex;align-items:center;gap:5px;background:var(--tl);color:var(--teal);font-size:11.5px;font-weight:700;font-family:'Poppins',sans-serif;padding:5px 13px;border-radius:20px;margin-bottom:18px;border:1px solid rgba(15,110,86,.15)}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(22px,4vw,44px);font-weight:700;color:var(--text);line-height:1.22;margin-bottom:12px;max-width:680px;margin-left:auto;margin-right:auto}
+.hero h1 span{color:var(--teal)}
+.hero .sub{font-size:15px;color:var(--ts);margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto}
+.search-wrap{max-width:600px;margin:0 auto 16px;position:relative;z-index:1}
+.search-bar{width:100%;height:52px;border-radius:14px;border:2px solid var(--border);padding:0 56px 0 48px;font-size:15px;font-family:'Nunito',sans-serif;color:var(--text);background:var(--white);outline:none;transition:all .2s;box-shadow:var(--sh)}
+.search-bar:focus{border-color:var(--tm);box-shadow:0 0 0 4px rgba(29,158,117,.1)}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--tm)}
+.search-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:var(--teal);color:#fff;border:none;border-radius:9px;padding:7px 16px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.search-btn:hover{background:var(--tm)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:12px}
+.chip{background:var(--bg);color:var(--ts);font-size:12px;font-weight:600;padding:5px 11px;border-radius:20px;border:1.5px solid var(--border);cursor:pointer;transition:all .18s;font-family:'Poppins',sans-serif}
+.chip:hover{background:var(--tl);border-color:var(--tm);color:var(--teal)}
+.hero-stats{display:flex;justify-content:center;gap:36px;margin-top:36px;flex-wrap:wrap}
+.stat-num{font-family:'Poppins',sans-serif;font-size:24px;font-weight:700;color:var(--teal);line-height:1}
+.stat-lbl{font-size:11.5px;color:var(--ts);margin-top:3px;font-weight:500}
+
+/* MAIN */
+main{max-width:1180px;margin:0 auto;padding:0 20px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;padding-top:44px}
+.sec-head h2{font-family:'Poppins',sans-serif;font-size:21px;font-weight:700;color:var(--text)}
+.sec-head h2 span{color:var(--teal)}
+.see-all{font-size:12.5px;font-weight:600;color:var(--teal);background:none;border:none;cursor:pointer;font-family:'Poppins',sans-serif}
+.see-all:hover{text-decoration:underline}
+
+/* CAT TILES */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.cat-tile{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:20px 14px 16px;text-align:center;cursor:pointer;transition:all .2s;text-decoration:none;display:block}
+.cat-tile:hover{transform:translateY(-3px);box-shadow:var(--shl);border-color:var(--tm)}
+.cat-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:21px}
+.cat-name{font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.cat-cnt{font-size:11px;color:var(--ts)}
+
+/* ALERTS */
+.alerts{display:flex;flex-direction:column;gap:9px}
+.alert-card{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;text-decoration:none}
+.alert-card:hover{border-color:var(--tm);box-shadow:var(--sh)}
+.alert-card.urg{border-left:4px solid var(--red)}
+.alert-card.opn{border-left:4px solid var(--tm)}
+.al-logo{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.al-uni{font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px}
+.al-prog{font-size:12px;color:var(--ts)}
+.al-right{text-align:right;flex-shrink:0;margin-left:auto}
+.dl-lbl{font-size:10px;color:var(--ts);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.dl-date{font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:700;margin-top:2px}
+.dl-date.urg{color:var(--red)}
+.dl-date.opn{color:var(--teal)}
+.dl-days{font-size:10.5px;font-weight:600;margin-top:2px}
+
+/* SUBJECTS SCROLL */
+.subj-scroll{display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.subj-scroll::-webkit-scrollbar{display:none}
+.sp{display:flex;align-items:center;gap:7px;background:var(--white);border:1.5px solid var(--border);border-radius:50px;padding:7px 16px 7px 11px;white-space:nowrap;cursor:pointer;transition:all .18s;text-decoration:none;flex-shrink:0}
+.sp:hover{background:var(--tl);border-color:var(--tm)}
+.sp-ic{font-size:15px}
+.sp-nm{font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;color:var(--text)}
+.sp-ct{font-size:10.5px;color:var(--ts)}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.ccard{background:var(--white);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s;cursor:pointer;text-decoration:none;display:block}
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shl);border-color:var(--tm)}
+.cthumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.cbody{padding:13px 15px 14px}
+.cmeta{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:700;font-family:'Poppins',sans-serif;padding:2px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.04em}
+.bf{background:var(--tl);color:var(--teal)}
+.bp{background:var(--aml);color:var(--amb)}
+.bn{background:var(--redl);color:var(--red)}
+.bh{background:#FFF0E8;color:#C05010}
+.cdate{font-size:10.5px;color:var(--ts);margin-left:auto}
+.ctitle{font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;color:var(--text);line-height:1.38;margin-bottom:7px}
+.cdesc{font-size:12px;color:var(--ts);line-height:1.5;margin-bottom:10px}
+.cfoot{display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px solid var(--border)}
+.cinfo{font-size:11px;color:var(--ts)}
+.btn-dl{background:var(--teal);color:#fff;border:none;border-radius:7px;padding:6px 13px;font-size:11.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:background .18s}
+.btn-dl:hover{background:var(--tm)}
+.btn-ul{background:var(--aml);color:var(--amb);border:none;border-radius:7px;padding:6px 13px;font-size:11.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:all .18s}
+.btn-ul:hover{background:var(--amm);color:#fff}
+
+/* PREMIUM BANNER */
+.prem-banner{background:var(--navy);border-radius:18px;padding:36px 36px;margin-top:44px;display:flex;align-items:center;gap:36px;position:relative;overflow:hidden;flex-wrap:wrap}
+.prem-banner::before{content:'';position:absolute;top:-40px;right:180px;width:280px;height:280px;background:radial-gradient(circle,rgba(29,158,117,.18) 0%,transparent 70%);border-radius:50%}
+.prem-text{flex:1;position:relative;z-index:1;min-width:240px}
+.prem-lbl{display:inline-flex;align-items:center;gap:4px;background:rgba(239,159,39,.15);color:var(--amm);font-size:11px;font-weight:700;font-family:'Poppins',sans-serif;padding:4px 11px;border-radius:20px;border:1px solid rgba(239,159,39,.25);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.prem-banner h2{font-family:'Poppins',sans-serif;font-size:clamp(20px,3vw,28px);font-weight:700;color:#fff;line-height:1.25;margin-bottom:10px}
+.prem-banner h2 span{color:var(--amm)}
+.prem-banner p{color:rgba(255,255,255,.65);font-size:14px;margin-bottom:20px}
+.prem-feats{display:flex;flex-direction:column;gap:7px;margin-bottom:22px}
+.pf{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.82)}
+.pf-ck{width:17px;height:17px;background:rgba(29,158,117,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--tm);flex-shrink:0}
+.prem-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-prim{background:var(--amm);color:#fff;border:none;border-radius:9px;padding:11px 22px;font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-prim:hover{background:var(--amb);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,.75);border:1.5px solid rgba(255,255,255,.22);border-radius:9px;padding:11px 22px;font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-ghost:hover{border-color:rgba(255,255,255,.55);color:#fff}
+.prem-cards{display:flex;flex-direction:column;gap:9px;width:240px;flex-shrink:0;position:relative;z-index:1}
+.pc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.pc-ic{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.pc-ttl{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:#fff;margin-bottom:2px}
+.pc-sub{font-size:10.5px;color:rgba(255,255,255,.45)}
+.pc-price{font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:700;color:var(--amm);margin-left:auto;flex-shrink:0}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tc{background:var(--white);border:1.5px solid var(--border);border-radius:14px;padding:18px}
+.tc-stars{color:#F5A623;font-size:13px;margin-bottom:8px;letter-spacing:2px}
+.tc-txt{font-size:13px;color:var(--text);line-height:1.65;margin-bottom:12px;font-style:italic}
+.tc-auth{display:flex;align-items:center;gap:9px}
+.tc-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.tc-nm{font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;color:var(--text)}
+.tc-uni{font-size:11px;color:var(--ts)}
+
+/* ── INNER PAGES ── */
+.page-hero{background:var(--white);padding:40px 20px 32px;border-bottom:1.5px solid var(--border);text-align:center}
+.page-hero h1{font-family:'Poppins',sans-serif;font-size:clamp(20px,3vw,34px);font-weight:700;color:var(--text);margin-bottom:8px}
+.page-hero h1 span{color:var(--teal)}
+.page-hero p{font-size:14px;color:var(--ts);max-width:500px;margin:0 auto}
+.page-main{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* FILTER BAR */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;padding:28px 0 0}
+.filter-btn{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:7px 14px;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;color:var(--ts);cursor:pointer;transition:all .18s}
+.filter-btn:hover,.filter-btn.active{background:var(--tl);border-color:var(--tm);color:var(--teal)}
+
+/* ADMISSIONS TABLE */
+.adm-table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--white);border-radius:14px;overflow:hidden;border:1.5px solid var(--border)}
+.adm-table th{background:var(--tp);font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;color:var(--ts);padding:12px 14px;text-align:left;border-bottom:1.5px solid var(--border)}
+.adm-table td{padding:13px 14px;font-size:13px;color:var(--text);border-bottom:1px solid var(--border)}
+.adm-table tr:last-child td{border-bottom:none}
+.adm-table tr:hover td{background:var(--tp)}
+.adm-table .status{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:6px;font-family:'Poppins',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.st-open{background:var(--tl);color:var(--teal)}
+.st-urg{background:var(--redl);color:var(--red)}
+.st-soon{background:var(--aml);color:var(--amb)}
+
+/* NOTES LIST */
+.notes-list{display:flex;flex-direction:column;gap:10px;padding-top:16px}
+.note-row{background:var(--white);border:1.5px solid var(--border);border-radius:13px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .18s}
+.note-row:hover{border-color:var(--tm);box-shadow:var(--sh)}
+.note-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.note-title{font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px}
+.note-meta{font-size:11.5px;color:var(--ts);display:flex;gap:10px;flex-wrap:wrap}
+.note-right{margin-left:auto;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+
+/* PREMIUM PAGE */
+.prem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;padding-top:20px}
+.prem-card{background:var(--white);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s}
+.prem-card:hover{transform:translateY(-3px);box-shadow:var(--shl);border-color:var(--amm)}
+.prem-thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.prem-body{padding:13px 15px 14px}
+.prem-card-title{font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:5px}
+.prem-card-desc{font-size:12px;color:var(--ts);margin-bottom:12px;line-height:1.5}
+.prem-card-foot{display:flex;align-items:center;justify-content:space-between}
+.prem-price{font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;color:var(--amb)}
+.prem-price .orig{font-size:11px;color:var(--ts);text-decoration:line-through;margin-left:4px;font-weight:400}
+
+/* ABOUT / CONTACT */
+.about-wrap{max-width:740px;margin:0 auto;padding:40px 0 60px}
+.about-wrap h3{font-family:'Poppins',sans-serif;font-size:18px;font-weight:600;color:var(--text);margin:28px 0 10px}
+.about-wrap p{font-size:14px;color:var(--ts);line-height:1.75;margin-bottom:12px}
+.contact-form{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:28px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;color:var(--ts);margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:9px;font-family:'Nunito',sans-serif;font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border-color .18s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--tm)}
+.form-group textarea{height:110px;resize:vertical}
+.form-submit{background:var(--teal);color:#fff;border:none;border-radius:9px;padding:11px 26px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;width:100%}
+.form-submit:hover{background:var(--tm)}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;right:20px;background:var(--navy);color:#fff;font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;padding:12px 20px;border-radius:10px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:22px;right:22px;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.35);cursor:pointer;z-index:300;font-size:23px;color:#fff;text-decoration:none;transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.65);margin-top:60px;padding:44px 20px 22px}
+.footer-inner{max-width:1180px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.footer-brand p{font-size:12.5px;margin-top:10px;line-height:1.7;color:rgba(255,255,255,.5)}
+.footer-col h4{font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;color:#fff;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:7px}
+.footer-col ul li button,.footer-col ul li a{background:none;border:none;color:rgba(255,255,255,.5);font-size:12.5px;font-family:'Nunito',sans-serif;cursor:pointer;text-decoration:none;transition:color .18s;padding:0}
+.footer-col ul li button:hover,.footer-col ul li a:hover{color:var(--tm)}
+.footer-bot{border-top:1px solid rgba(255,255,255,.09);padding-top:18px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.35);flex-wrap:wrap;gap:8px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .prem-banner{flex-direction:column}
+  .prem-cards{width:100%}
+  .adm-table{display:block;overflow-x:auto}
+  .hero-stats{gap:20px}
+}
+@media(max-width:480px){
+  .footer-top{grid-template-columns:1fr}
+  .hero h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>KEMU BSN Admissions 2025 Open — Last Date: Aug 15</span>
+    <span>New: Pharmacology Infographic Pack — Free Preview Available</span>
+    <span>Aga Khan University School of Nursing — Admissions Open</span>
+    <span>Free Download: BSN 1st Year Complete Anatomy Notes PDF</span>
+    <span>NLE Exam 2025 Preparation Guide — Free Download</span>
+    <span>Post-RN BScN Admissions — Lahore, Karachi, Islamabad</span>
+    <span>KEMU BSN Admissions 2025 Open — Last Date: Aug 15</span>
+    <span>New: Pharmacology Infographic Pack — Free Preview Available</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="goTo('home')">
+      <div class="logo-box">🩺</div>
+      <div>
+        <div class="logo-name">NurseWay<span class="pk">.pk</span></div>
+        <div class="logo-sub">Pakistan's Nursing Education Hub</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><button onclick="goTo('home')" id="nav-home" class="active">Home</button></li>
+      <li><button onclick="goTo('admissions')" id="nav-admissions">Admissions</button></li>
+      <li><button onclick="goTo('notes')" id="nav-notes">Study Material</button></li>
+      <li><button onclick="goTo('papers')" id="nav-papers">Past Papers</button></li>
+      <li><button onclick="goTo('blog')" id="nav-blog">Blog</button></li>
+      <li><button onclick="goTo('premium')" id="nav-premium" class="nav-prem">⭐ Premium</button></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button onclick="goTo('home');toggleMenu()">🏠 Home</button>
+    <button onclick="goTo('admissions');toggleMenu()">📋 Admissions</button>
+    <button onclick="goTo('notes');toggleMenu()">📚 Study Material</button>
+    <button onclick="goTo('papers');toggleMenu()">📝 Past Papers</button>
+    <button onclick="goTo('blog');toggleMenu()">✍️ Blog</button>
+    <button onclick="goTo('premium');toggleMenu()">⭐ Premium</button>
+    <button onclick="goTo('contact');toggleMenu()">📧 Contact</button>
+  </div>
+</nav>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge">🇵🇰 Pakistan's #1 Free Nursing Study Platform</div>
+    <h1>From <span>Admission</span> to Graduation —<br>We've Got You Covered</h1>
+    <p class="sub">Free notes, past papers, syllabus, infographics & admissions alerts for BSN, Post-RN & Diploma nursing students across Pakistan.</p>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-bar" id="heroSearch" type="text" placeholder="Search notes, past papers, admissions..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="search-btn" onclick="doSearch()">Search</button>
+    </div>
+    <div class="chips">
+      <span class="chip" onclick="goToSearch('Anatomy Notes')">📄 Anatomy Notes</span>
+      <span class="chip" onclick="goToSearch('Pharmacology PDF')">💊 Pharmacology PDF</span>
+      <span class="chip" onclick="goTo('admissions')">🏫 BSN Admission</span>
+      <span class="chip" onclick="goTo('papers')">📝 Past Papers</span>
+      <span class="chip" onclick="goToSearch('Physiology')">🧬 Physiology</span>
+      <span class="chip" onclick="goToSearch('NLE Prep')">🎯 NLE Prep</span>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">12,000+</div><div class="stat-lbl">Monthly Students</div></div>
+      <div><div class="stat-num">500+</div><div class="stat-lbl">Free Resources</div></div>
+      <div><div class="stat-num">80+</div><div class="stat-lbl">Universities Covered</div></div>
+      <div><div class="stat-num">4.9★</div><div class="stat-lbl">Student Rating</div></div>
+    </div>
+  </section>
+  <main>
+    <div class="sec-head"><h2>Browse by <span>Category</span></h2></div>
+    <div class="cat-grid">
+      <a class="cat-tile" onclick="goTo('admissions')"><div class="cat-icon" style="background:#E1F5EE">🏫</div><div class="cat-name">Admissions</div><div class="cat-cnt">24 active alerts</div></a>
+      <a class="cat-tile" onclick="goTo('notes')"><div class="cat-icon" style="background:#E6F1FB">📚</div><div class="cat-name">Study Notes</div><div class="cat-cnt">180+ topics</div></a>
+      <a class="cat-tile" onclick="goTo('papers')"><div class="cat-icon" style="background:#FAEEDA">📝</div><div class="cat-name">Past Papers</div><div class="cat-cnt">320+ papers</div></a>
+      <a class="cat-tile" onclick="goTo('notes')"><div class="cat-icon" style="background:#EEEDFE">📋</div><div class="cat-name">Syllabus</div><div class="cat-cnt">HEC approved</div></a>
+      <a class="cat-tile" onclick="goTo('notes')"><div class="cat-icon" style="background:#F0FAF6">🖼️</div><div class="cat-name">PPT Slides</div><div class="cat-cnt">95+ slides</div></a>
+      <a class="cat-tile" onclick="goTo('premium')"><div class="cat-icon" style="background:#FFF0E8">⭐</div><div class="cat-name">Premium</div><div class="cat-cnt">Infographic packs</div></a>
+    </div>
+
+    <div class="sec-head"><h2>🚨 Latest <span>Admission Alerts</span></h2><button class="see-all" onclick="goTo('admissions')">View all →</button></div>
+    <div class="alerts">
+      <a class="alert-card urg" onclick="goTo('admissions')">
+        <div class="al-logo" style="background:#FDECEA">🏥</div>
+        <div><div class="al-uni">Aga Khan University — School of Nursing</div><div class="al-prog">BSN (4-Year) • Karachi</div><div style="margin-top:5px;display:flex;gap:7px"><span class="badge st-urg">Urgent</span><span style="font-size:11px;color:var(--ts)">Merit 70% • Entry test required</span></div></div>
+        <div class="al-right"><div class="dl-lbl">Last Date</div><div class="dl-date urg">Aug 15, 2025</div><div class="dl-days" style="color:var(--red)">⚠ 9 days left</div></div>
+      </a>
+      <a class="alert-card opn" onclick="goTo('admissions')">
+        <div class="al-logo" style="background:#E1F5EE">🎓</div>
+        <div><div class="al-uni">King Edward Medical University (KEMU)</div><div class="al-prog">BSN Nursing • Lahore</div><div style="margin-top:5px;display:flex;gap:7px"><span class="badge st-open">Open</span><span style="font-size:11px;color:var(--ts)">Merit 65% • MDCAT not required</span></div></div>
+        <div class="al-right"><div class="dl-lbl">Last Date</div><div class="dl-date opn">Sep 1, 2025</div><div class="dl-days" style="color:var(--teal)">26 days left</div></div>
+      </a>
+      <a class="alert-card opn" onclick="goTo('admissions')">
+        <div class="al-logo" style="background:#E6F1FB">🏛️</div>
+        <div><div class="al-uni">Dow University of Health Sciences</div><div class="al-prog">Post-RN BScN • Karachi</div><div style="margin-top:5px;display:flex;gap:7px"><span class="badge st-open">Open</span><span style="font-size:11px;color:var(--ts)">For registered nurses • 2-year program</span></div></div>
+        <div class="al-right"><div class="dl-lbl">Last Date</div><div class="dl-date opn">Sep 15, 2025</div><div class="dl-days" style="color:var(--teal)">40 days left</div></div>
+      </a>
+    </div>
+
+    <div class="sec-head"><h2>Popular <span>Subjects</span></h2></div>
+    <div class="subj-scroll">
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🦴</span><span class="sp-nm">Anatomy</span><span class="sp-ct">42 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">💊</span><span class="sp-nm">Pharmacology</span><span class="sp-ct">38 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🫀</span><span class="sp-nm">Physiology</span><span class="sp-ct">35 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🧬</span><span class="sp-nm">Microbiology</span><span class="sp-ct">28 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🏥</span><span class="sp-nm">Med-Surgical</span><span class="sp-ct">31 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">👶</span><span class="sp-nm">Pediatrics</span><span class="sp-ct">22 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🌍</span><span class="sp-nm">Community Health</span><span class="sp-ct">19 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🧪</span><span class="sp-nm">Biochemistry</span><span class="sp-ct">26 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🧠</span><span class="sp-nm">Psychiatry</span><span class="sp-ct">18 files</span></a>
+      <a class="sp" onclick="goTo('notes')"><span class="sp-ic">🤰</span><span class="sp-nm">Midwifery</span><span class="sp-ct">24 files</span></a>
+    </div>
+
+    <div class="sec-head"><h2>Latest <span>Study Material</span></h2><button class="see-all" onclick="goTo('notes')">View all →</button></div>
+    <div class="cards-grid">
+      <a class="ccard" onclick="showToast('Downloading Anatomy Notes...')"><div class="cthumb" style="background:#E1F5EE">📄</div><div class="cbody"><div class="cmeta"><span class="badge bf">Free</span><span class="badge bn">New</span><span class="cdate">2 days ago</span></div><div class="ctitle">BSN 1st Year Anatomy Complete Notes — Muscles, Bones & Systems</div><div class="cdesc">Comprehensive notes covering all 14 chapters of anatomy for BSN 1st year students.</div><div class="cfoot"><span class="cinfo">📥 4,821 downloads · PDF · 8.2 MB</span><button class="btn-dl">⬇ Download</button></div></div></a>
+      <a class="ccard" onclick="goTo('premium')"><div class="cthumb" style="background:#FAEEDA">⭐</div><div class="cbody"><div class="cmeta"><span class="badge bp">Premium</span><span class="badge bh">Best Seller</span><span class="cdate">5 days ago</span></div><div class="ctitle">Pharmacology Infographic Pack — Drug Classes, MOA & Side Effects</div><div class="cdesc">16 beautifully designed visual sheets covering all major drug categories. Print-ready A4.</div><div class="cfoot"><span class="cinfo">PKR 299 · PDF · 12 MB</span><button class="btn-ul">🔓 Unlock</button></div></div></a>
+      <a class="ccard" onclick="showToast('Downloading Past Papers...')"><div class="cthumb" style="background:#E6F1FB">📝</div><div class="cbody"><div class="cmeta"><span class="badge bf">Free</span><span class="cdate">1 week ago</span></div><div class="ctitle">KEMU Nursing Pharmacology Past Papers 2019–2023 with Answer Keys</div><div class="cdesc">5 years of solved past papers for KEMU nursing students. Includes MCQ explanations.</div><div class="cfoot"><span class="cinfo">📥 3,102 downloads · PDF · 5.1 MB</span><button class="btn-dl">⬇ Download</button></div></div></a>
+      <a class="ccard" onclick="showToast('Downloading PPT Slides...')"><div class="cthumb" style="background:#EEEDFE">🖥️</div><div class="cbody"><div class="cmeta"><span class="badge bf">Free</span><span class="cdate">1 week ago</span></div><div class="ctitle">Medical Surgical Nursing — Complete PPT Slides (All Units)</div><div class="cdesc">PowerPoint presentations for all Med-Surg nursing units, ready for exam revision.</div><div class="cfoot"><span class="cinfo">📥 2,440 downloads · PPT · 18 MB</span><button class="btn-dl">⬇ Download</button></div></div></a>
+      <a class="ccard" onclick="goTo('premium')"><div class="cthumb" style="background:#FFF0E8">🎯</div><div class="cbody"><div class="cmeta"><span class="badge bp">Premium</span><span class="cdate">2 weeks ago</span></div><div class="ctitle">NLE Exam Crash Course 2025 — High-Yield Topics & 500 MCQs</div><div class="cdesc">Everything you need for the Nursing Licensure Exam. High-yield content + mock test.</div><div class="cfoot"><span class="cinfo">PKR 999 · PDF · 24 MB</span><button class="btn-ul">🔓 Unlock</button></div></div></a>
+      <a class="ccard" onclick="showToast('Downloading Community Health Notes...')"><div class="cthumb" style="background:#E1F5EE">🌍</div><div class="cbody"><div class="cmeta"><span class="badge bf">Free</span><span class="cdate">2 weeks ago</span></div><div class="ctitle">Community Health Nursing Notes — BSN 3rd Year Complete</div><div class="cdesc">Full notes covering epidemiology, PHC, and maternal & child health nursing.</div><div class="cfoot"><span class="cinfo">📥 1,890 downloads · PDF · 6.4 MB</span><button class="btn-dl">⬇ Download</button></div></div></a>
+    </div>
+
+    <div class="prem-banner">
+      <div class="prem-text">
+        <div class="prem-lbl">⭐ Premium Membership</div>
+        <h2>Study Smarter with<br><span>Visual Infographics</span></h2>
+        <p>Pakistan's only nursing platform with professionally designed infographic study materials. Created by qualified nurses, for nursing students.</p>
+        <div class="prem-feats">
+          <div class="pf"><div class="pf-ck">✓</div>Unlimited downloads — all subjects, all years</div>
+          <div class="pf"><div class="pf-ck">✓</div>20+ premium infographic PDF packs</div>
+          <div class="pf"><div class="pf-ck">✓</div>NLE & university exam crash courses</div>
+          <div class="pf"><div class="pf-ck">✓</div>WhatsApp alerts for new content</div>
+          <div class="pf"><div class="pf-ck">✓</div>Early access — new materials first</div>
+        </div>
+        <div class="prem-btns">
+          <button class="btn-prim" onclick="goTo('premium')">Get Pro — PKR 399/mo</button>
+          <button class="btn-ghost" onclick="goTo('premium')">See samples →</button>
+        </div>
+      </div>
+      <div class="prem-cards">
+        <div class="pc"><div class="pc-ic" style="background:rgba(29,158,117,.15)">💊</div><div><div class="pc-ttl">Pharmacology Infographic Pack</div><div class="pc-sub">16 visual sheets · PDF</div></div><div class="pc-price">PKR 299</div></div>
+        <div class="pc"><div class="pc-ic" style="background:rgba(239,159,39,.15)">🎯</div><div><div class="pc-ttl">NLE Crash Course 2025</div><div class="pc-sub">500 MCQs + notes · PDF</div></div><div class="pc-price">PKR 999</div></div>
+        <div class="pc"><div class="pc-ic" style="background:rgba(66,128,212,.15)">🫀</div><div><div class="pc-ttl">Cardiac Nursing Visual Pack</div><div class="pc-sub">12 infographics · PDF</div></div><div class="pc-price">PKR 249</div></div>
+      </div>
+    </div>
+
+    <div class="sec-head"><h2>What Students <span>Say</span></h2></div>
+    <div class="testi-grid">
+      <div class="tc"><div class="tc-stars">★★★★★</div><div class="tc-txt">"I downloaded the pharmacology notes before my finals and they were exactly what I needed. The infographics made memorization so much easier!"</div><div class="tc-auth"><div class="tc-av" style="background:var(--teal)">AF</div><div><div class="tc-nm">Ayesha Farooq</div><div class="tc-uni">BSN 3rd Year · KEMU Lahore</div></div></div></div>
+      <div class="tc"><div class="tc-stars">★★★★★</div><div class="tc-txt">"The admission alerts saved me from missing the DUHS deadline. I got in! This website should be bookmarked by every nursing student in Pakistan."</div><div class="tc-auth"><div class="tc-av" style="background:var(--navy)">SH</div><div><div class="tc-nm">Sana Hassan</div><div class="tc-uni">Post-RN BScN · Dow University</div></div></div></div>
+      <div class="tc"><div class="tc-stars">★★★★★</div><div class="tc-txt">"The NLE crash course was worth every rupee. Passed in first attempt with 82%. The high-yield MCQs were spot on. Highly recommend the premium plan!"</div><div class="tc-auth"><div class="tc-av" style="background:var(--amb)">MR</div><div><div class="tc-nm">Muhammad Rizwan</div><div class="tc-uni">RN · Aga Khan Hospital Karachi</div></div></div></div>
+    </div>
+  </main>
+</div>
+
+<!-- ══════════════ ADMISSIONS PAGE ══════════════ -->
+<div id="page-admissions" class="page">
+  <div class="page-hero"><h1>🏫 Nursing <span>Admissions 2025</span></h1><p>Latest BSN, Post-RN, Diploma nursing admissions across all universities in Pakistan — updated daily.</p></div>
+  <div class="page-main">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter(this)">All Programs</button>
+      <button class="filter-btn" onclick="setFilter(this)">BSN 4-Year</button>
+      <button class="filter-btn" onclick="setFilter(this)">Post-RN BScN</button>
+      <button class="filter-btn" onclick="setFilter(this)">Diploma Nursing</button>
+      <button class="filter-btn" onclick="setFilter(this)">Midwifery</button>
+    </div>
+    <div style="overflow-x:auto;margin-top:16px;border-radius:14px;border:1.5px solid var(--border)">
+    <table class="adm-table" style="border:none;border-radius:0">
+      <thead><tr><th>University</th><th>Program</th><th>City</th><th>Merit</th><th>Last Date</th><th>Status</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Aga Khan University</strong></td><td>BSN 4-Year</td><td>Karachi</td><td>70%+</td><td style="color:var(--red);font-weight:600">Aug 15, 2025</td><td><span class="status st-urg">Urgent</span></td><td><button class="btn-dl" onclick="showToast('Opening AKU admissions details...')">View →</button></td></tr>
+        <tr><td><strong>KEMU Lahore</strong></td><td>BSN 4-Year</td><td>Lahore</td><td>65%+</td><td style="color:var(--teal);font-weight:600">Sep 1, 2025</td><td><span class="status st-open">Open</span></td><td><button class="btn-dl" onclick="showToast('Opening KEMU admissions details...')">View →</button></td></tr>
+        <tr><td><strong>Dow University of Health Sciences</strong></td><td>Post-RN BScN</td><td>Karachi</td><td>55%+</td><td style="color:var(--teal);font-weight:600">Sep 15, 2025</td><td><span class="status st-open">Open</span></td><td><button class="btn-dl" onclick="showToast('Opening DUHS admissions details...')">View →</button></td></tr>
+        <tr><td><strong>University of Lahore</strong></td><td>BSN 4-Year</td><td>Lahore</td><td>60%+</td><td style="color:var(--teal);font-weight:600">Sep 10, 2025</td><td><span class="status st-open">Open</span></td><td><button class="btn-dl" onclick="showToast('Opening UOL admissions details...')">View →</button></td></tr>
+        <tr><td><strong>Shifa Tameer-e-Millat University</strong></td><td>BSN 4-Year</td><td>Islamabad</td><td>65%+</td><td style="color:var(--amm);font-weight:600">Oct 1, 2025</td><td><span class="status st-soon">Opening Soon</span></td><td><button class="btn-dl" onclick="showToast('Opening Shifa admissions details...')">View →</button></td></tr>
+        <tr><td><strong>Liaquat National Hospital</strong></td><td>Diploma Nursing</td><td>Karachi</td><td>50%+</td><td style="color:var(--teal);font-weight:600">Sep 20, 2025</td><td><span class="status st-open">Open</span></td><td><button class="btn-dl" onclick="showToast('Opening LNH admissions details...')">View →</button></td></tr>
+        <tr><td><strong>Services Hospital Lahore</strong></td><td>Diploma Nursing</td><td>Lahore</td><td>50%+</td><td style="color:var(--teal);font-weight:600">Sep 25, 2025</td><td><span class="status st-open">Open</span></td><td><button class="btn-dl" onclick="showToast('Opening Services Hospital details...')">View →</button></td></tr>
+        <tr><td><strong>Jinnah Sindh Medical University</strong></td><td>Post-RN BScN</td><td>Karachi</td><td>55%+</td><td style="color:var(--amm);font-weight:600">Oct 10, 2025</td><td><span class="status st-soon">Opening Soon</span></td><td><button class="btn-dl" onclick="showToast('Opening JSMU admissions details...')">View →</button></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div style="background:var(--tl);border-radius:13px;padding:18px 20px;margin-top:20px;margin-bottom:40px">
+      <strong style="font-family:'Poppins',sans-serif;font-size:13.5px;color:var(--teal)">📱 Get instant admission alerts on WhatsApp</strong>
+      <p style="font-size:13px;color:var(--ts);margin-top:5px">Join our WhatsApp channel to get notified the moment new admissions open. Never miss a deadline again.</p>
+      <button class="btn-dl" style="margin-top:10px" onclick="showToast('Opening WhatsApp channel...')">Join WhatsApp Channel →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ STUDY NOTES PAGE ══════════════ -->
+<div id="page-notes" class="page">
+  <div class="page-hero"><h1>📚 <span>Study Material</span> & Notes</h1><p>Free BSN notes, PPT slides, syllabus and study material for all nursing subjects — organised by year and subject.</p></div>
+  <div class="page-main">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter(this)">All Years</button>
+      <button class="filter-btn" onclick="setFilter(this)">1st Year</button>
+      <button class="filter-btn" onclick="setFilter(this)">2nd Year</button>
+      <button class="filter-btn" onclick="setFilter(this)">3rd Year</button>
+      <button class="filter-btn" onclick="setFilter(this)">4th Year</button>
+      <button class="filter-btn" onclick="setFilter(this)">Post-RN</button>
+    </div>
+    <div class="notes-list">
+      <div class="note-row" onclick="showToast('Downloading Anatomy Notes PDF...')"><div class="note-icon" style="background:#E1F5EE">🦴</div><div><div class="note-title">Anatomy & Physiology — Complete BSN 1st Year Notes</div><div class="note-meta"><span>📁 PDF · 8.2 MB</span><span>📥 4,821 downloads</span><span>1st Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Pharmacology Notes PDF...')"><div class="note-icon" style="background:#FAEEDA">💊</div><div><div class="note-title">Pharmacology Notes — Drug Classification, MOA & Nursing Implications</div><div class="note-meta"><span>📁 PDF · 6.8 MB</span><span>📥 3,944 downloads</span><span>2nd Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Microbiology Notes...')"><div class="note-icon" style="background:#E6F1FB">🧬</div><div><div class="note-title">Microbiology & Parasitology — Complete Notes with Diagrams</div><div class="note-meta"><span>📁 PDF · 5.4 MB</span><span>📥 2,310 downloads</span><span>1st Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Med-Surg PPT...')"><div class="note-icon" style="background:#EEEDFE">🏥</div><div><div class="note-title">Medical Surgical Nursing — Complete PPT Slides All Units</div><div class="note-meta"><span>📁 PPT · 18 MB</span><span>📥 2,440 downloads</span><span>3rd Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="goTo('premium')"><div class="note-icon" style="background:#FFF0E8">⭐</div><div><div class="note-title">Pharmacology Infographic Pack — Visual Drug Class Charts (16 Sheets)</div><div class="note-meta"><span>📁 PDF · 12 MB</span><span>⭐ Premium only</span><span>2nd Year</span></div></div><div class="note-right"><span class="badge bp">Premium</span><button class="btn-ul">🔓 Unlock</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Community Health Notes...')"><div class="note-icon" style="background:#E1F5EE">🌍</div><div><div class="note-title">Community Health Nursing — Epidemiology, PHC & Maternal Health</div><div class="note-meta"><span>📁 PDF · 6.4 MB</span><span>📥 1,890 downloads</span><span>3rd Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Pediatrics Notes...')"><div class="note-icon" style="background:#E1F5EE">👶</div><div><div class="note-title">Pediatric Nursing — Growth, Development & Common Childhood Diseases</div><div class="note-meta"><span>📁 PDF · 4.9 MB</span><span>📥 1,560 downloads</span><span>3rd Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Psychiatry Notes...')"><div class="note-icon" style="background:#EEEDFE">🧠</div><div><div class="note-title">Psychiatric Nursing — Mental Health Disorders & Nursing Management</div><div class="note-meta"><span>📁 PDF · 4.1 MB</span><span>📥 1,230 downloads</span><span>4th Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Midwifery Notes...')"><div class="note-icon" style="background:#FDECEA">🤰</div><div><div class="note-title">Midwifery & Obstetric Nursing — Complete BSN Notes</div><div class="note-meta"><span>📁 PDF · 7.2 MB</span><span>📥 2,100 downloads</span><span>4th Year</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+    </div>
+    <div style="text-align:center;padding:28px 0 40px"><button class="btn-prim" onclick="showToast('Loading more resources...')">Load More Resources</button></div>
+  </div>
+</div>
+
+<!-- ══════════════ PAST PAPERS PAGE ══════════════ -->
+<div id="page-papers" class="page">
+  <div class="page-hero"><h1>📝 <span>Past Papers</span> — All Universities</h1><p>Download nursing past papers by university, subject and year. Solved papers available for premium members.</p></div>
+  <div class="page-main">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter(this)">All Universities</button>
+      <button class="filter-btn" onclick="setFilter(this)">KEMU</button>
+      <button class="filter-btn" onclick="setFilter(this)">Dow University</button>
+      <button class="filter-btn" onclick="setFilter(this)">Aga Khan</button>
+      <button class="filter-btn" onclick="setFilter(this)">UOL</button>
+    </div>
+    <div class="notes-list">
+      <div class="note-row" onclick="showToast('Downloading KEMU Pharmacology Papers...')"><div class="note-icon" style="background:#FAEEDA">💊</div><div><div class="note-title">KEMU — Pharmacology Past Papers 2019–2023 (with Answer Keys)</div><div class="note-meta"><span>📁 PDF · 5.1 MB</span><span>📥 3,102 downloads</span><span>KEMU · 5 years</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading KEMU Anatomy Papers...')"><div class="note-icon" style="background:#E1F5EE">🦴</div><div><div class="note-title">KEMU — Anatomy & Physiology Past Papers 2018–2023</div><div class="note-meta"><span>📁 PDF · 4.8 MB</span><span>📥 2,890 downloads</span><span>KEMU · 6 years</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="goTo('premium')"><div class="note-icon" style="background:#FFF0E8">⭐</div><div><div class="note-title">KEMU — All Subjects Solved Papers Bundle 2018–2023 (Premium)</div><div class="note-meta"><span>📁 PDF · 22 MB</span><span>⭐ Fully solved with explanations</span><span>KEMU</span></div></div><div class="note-right"><span class="badge bp">Premium</span><button class="btn-ul">🔓 Unlock</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading DUHS Papers...')"><div class="note-icon" style="background:#E6F1FB">🏛️</div><div><div class="note-title">Dow University — Medical Surgical Nursing Papers 2020–2023</div><div class="note-meta"><span>📁 PDF · 3.9 MB</span><span>📥 1,780 downloads</span><span>DUHS · 4 years</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading Dow Microbiology Papers...')"><div class="note-icon" style="background:#E1F5EE">🧬</div><div><div class="note-title">Dow University — Microbiology Past Papers 2019–2023</div><div class="note-meta"><span>📁 PDF · 3.2 MB</span><span>📥 1,450 downloads</span><span>DUHS · 5 years</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading AKU Papers...')"><div class="note-icon" style="background:#FDECEA">🏥</div><div><div class="note-title">Aga Khan University — Fundamentals of Nursing Papers 2020–2023</div><div class="note-meta"><span>📁 PDF · 2.8 MB</span><span>📥 1,220 downloads</span><span>AKU · 4 years</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+      <div class="note-row" onclick="showToast('Downloading MCQ Bank...')"><div class="note-icon" style="background:#EEEDFE">🎯</div><div><div class="note-title">NLE Exam — 1000 MCQ Question Bank (Multiple Topics)</div><div class="note-meta"><span>📁 PDF · 9.4 MB</span><span>📥 4,100 downloads</span><span>NLE Prep</span></div></div><div class="note-right"><span class="badge bf">Free</span><button class="btn-dl">⬇ Download</button></div></div>
+    </div>
+    <div style="text-align:center;padding:28px 0 40px"><button class="btn-prim" onclick="showToast('Loading more papers...')">Load More Papers</button></div>
+  </div>
+</div>
+
+<!-- ══════════════ BLOG PAGE ══════════════ -->
+<div id="page-blog" class="page">
+  <div class="page-hero"><h1>✍️ Nursing <span>Blog & Guides</span></h1><p>Career advice, study strategies, exam tips and nursing news for Pakistani nursing students.</p></div>
+  <div class="page-main">
+    <div style="padding-top:28px"></div>
+    <div class="cards-grid">
+      <a class="ccard" onclick="showToast('Opening blog post...')"><div class="cthumb" style="background:#E1F5EE">🏫</div><div class="cbody"><div class="cmeta"><span class="badge bf">Admissions</span><span class="cdate">Aug 2025</span></div><div class="ctitle">Top 10 Nursing Colleges in Pakistan 2025 — Rankings, Fees & Admission Criteria</div><div class="cdesc">A complete guide to the best nursing programs in Pakistan, with merit requirements and fee structures.</div><div class="cfoot"><span class="cinfo">👁 8,420 views · 12 min read</span><button class="btn-dl">Read →</button></div></div></a>
+      <a class="ccard" onclick="showToast('Opening blog post...')"><div class="cthumb" style="background:#FAEEDA">📋</div><div class="cbody"><div class="cmeta"><span class="badge bf">Entry Test</span><span class="cdate">Jul 2025</span></div><div class="ctitle">Nursing Entry Test Preparation Guide 2025 — Syllabus, MCQs & Smart Study Plan</div><div class="cdesc">Everything you need to crack the nursing entry test on your first attempt with a smart 8-week plan.</div><div class="cfoot"><span class="cinfo">👁 6,100 views · 15 min read</span><button class="btn-dl">Read →</button></div></div></a>
+      <a class="ccard" onclick="showToast('Opening blog post...')"><div class="cthumb" style="background:#E6F1FB">💼</div><div class="cbody"><div class="cmeta"><span class="badge bf">Career</span><span class="cdate">Jun 2025</span></div><div class="ctitle">Nursing Job Opportunities in Saudi Arabia for Pakistani Nurses 2025 — Process & Salary</div><div class="cdesc">Step-by-step guide for Pakistani nurses seeking employment in Saudi Arabia. Salary, process and tips.</div><div class="cfoot"><span class="cinfo">👁 11,200 views · 10 min read</span><button class="btn-dl">Read →</button></div></div></a>
+      <a class="ccard" onclick="showToast('Opening blog post...')"><div class="cthumb" style="background:#EEEDFE">🎯</div><div class="cbody"><div class="cmeta"><span class="badge bf">Exam Tips</span><span class="cdate">Jun 2025</span></div><div class="ctitle">How to Score 90%+ in Nursing Exams — 7 Study Strategies That Actually Work</div><div class="cdesc">Practical, tested study strategies used by top-scoring nursing students across Pakistan.</div><div class="cfoot"><span class="cinfo">👁 5,340 views · 8 min read</span><button class="btn-dl">Read →</button></div></div></a>
+      <a class="ccard" onclick="showToast('Opening blog post...')"><div class="cthumb" style="background:#FFF0E8">📋</div><div class="cbody"><div class="cmeta"><span class="badge bf">Syllabus</span><span class="cdate">May 2025</span></div><div class="ctitle">HEC-Approved BSN Nursing Syllabus Pakistan — Year-by-Year Subject List (Updated 2025)</div><div class="cdesc">Complete subject-by-subject breakdown of the HEC approved BSN nursing curriculum in Pakistan.</div><div class="cfoot"><span class="cinfo">👁 4,820 views · 6 min read</span><button class="btn-dl">Read →</button></div></div></a>
+      <a class="ccard" onclick="showToast('Opening blog post...')"><div class="cthumb" style="background:#E1F5EE">💰</div><div class="cbody"><div class="cmeta"><span class="badge bf">Career</span><span class="cdate">May 2025</span></div><div class="ctitle">Nursing Salary in Pakistan 2025 — Government vs Private Hospitals Compared</div><div class="cdesc">Real salary data for nurses at government and private hospitals in Karachi, Lahore and Islamabad.</div><div class="cfoot"><span class="cinfo">👁 9,800 views · 7 min read</span><button class="btn-dl">Read →</button></div></div></a>
+    </div>
+    <div style="text-align:center;padding:28px 0 40px"><button class="btn-prim" onclick="showToast('Loading more articles...')">Load More Articles</button></div>
+  </div>
+</div>
+
+<!-- ══════════════ PREMIUM PAGE ══════════════ -->
+<div id="page-premium" class="page">
+  <div class="page-hero"><h1>⭐ <span>Premium</span> Study Material</h1><p>Professionally designed infographic PDFs, crash courses and solved bundles — created exclusively for Pakistani nursing students.</p></div>
+  <div class="page-main">
+    <div style="background:var(--navy);border-radius:14px;padding:22px 24px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div><div style="font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:4px">Get Everything for PKR 399/month</div><div style="font-size:13px;color:rgba(255,255,255,.6)">Unlimited downloads · All premium content · WhatsApp alerts</div></div>
+      <button class="btn-prim" onclick="showToast('Redirecting to payment...')">Subscribe Now — PKR 399/mo</button>
+    </div>
+    <div class="prem-grid">
+      <div class="prem-card"><div class="prem-thumb" style="background:#FAEEDA">💊</div><div class="prem-body"><div class="prem-card-title">Pharmacology Infographic Pack</div><div class="prem-card-desc">16 beautifully designed A4 visual sheets covering all major drug classes, MOA and nursing implications. Print-ready.</div><div class="prem-card-foot"><div class="prem-price">PKR 299 <span class="orig">599</span></div><button class="btn-ul" onclick="showToast('Redirecting to JazzCash payment...')">🔓 Buy Now</button></div></div></div>
+      <div class="prem-card"><div class="prem-thumb" style="background:#FFF0E8">🎯</div><div class="prem-body"><div class="prem-card-title">NLE Exam Crash Course 2025</div><div class="prem-card-desc">High-yield notes + 500 MCQs with full explanations for the Nursing Licensure Exam. Pass on your first attempt.</div><div class="prem-card-foot"><div class="prem-price">PKR 999 <span class="orig">1,999</span></div><button class="btn-ul" onclick="showToast('Redirecting to JazzCash payment...')">🔓 Buy Now</button></div></div></div>
+      <div class="prem-card"><div class="prem-thumb" style="background:#FDECEA">🫀</div><div class="prem-body"><div class="prem-card-title">Cardiac Nursing Visual Pack</div><div class="prem-card-desc">12 colour infographics covering ECG interpretation, heart failure, MI care plans and cardiac drugs.</div><div class="prem-card-foot"><div class="prem-price">PKR 249 <span class="orig">499</span></div><button class="btn-ul" onclick="showToast('Redirecting to JazzCash payment...')">🔓 Buy Now</button></div></div></div>
+      <div class="prem-card"><div class="prem-thumb" style="background:#E1F5EE">📦</div><div class="prem-body"><div class="prem-card-title">BSN Complete Bundle — All 4 Years</div><div class="prem-card-desc">Everything: notes, infographics, solved papers and crash courses for all 4 years of BSN nursing. Best value.</div><div class="prem-card-foot"><div class="prem-price">PKR 1,499 <span class="orig">4,999</span></div><button class="btn-ul" onclick="showToast('Redirecting to JazzCash payment...')">🔓 Buy Now</button></div></div></div>
+      <div class="prem-card"><div class="prem-thumb" style="background:#EEEDFE">🧬</div><div class="prem-body"><div class="prem-card-title">Microbiology Visual Notes Pack</div><div class="prem-card-desc">10 detailed infographic sheets on bacteria, viruses, fungi and parasites with clinical significance for nurses.</div><div class="prem-card-foot"><div class="prem-price">PKR 199 <span class="orig">399</span></div><button class="btn-ul" onclick="showToast('Redirecting to JazzCash payment...')">🔓 Buy Now</button></div></div></div>
+      <div class="prem-card"><div class="prem-thumb" style="background:#E6F1FB">📝</div><div class="prem-body"><div class="prem-card-title">KEMU Solved Papers Bundle 2018–2023</div><div class="prem-card-desc">Every KEMU nursing paper for 6 years, fully solved with detailed answer explanations for all subjects.</div><div class="prem-card-foot"><div class="prem-price">PKR 499 <span class="orig">999</span></div><button class="btn-ul" onclick="showToast('Redirecting to JazzCash payment...')">🔓 Buy Now</button></div></div></div>
+    </div>
+    <div style="background:var(--tl);border-radius:13px;padding:18px 20px;margin:20px 0 40px">
+      <strong style="font-family:'Poppins',sans-serif;font-size:13.5px;color:var(--teal)">💳 How to Pay — JazzCash, EasyPaisa or Bank Transfer</strong>
+      <p style="font-size:13px;color:var(--ts);margin-top:6px">Send payment to <strong>JazzCash: 0312-XXXXXXX</strong> or <strong>EasyPaisa: 0333-XXXXXXX</strong>. After payment, WhatsApp your screenshot to the same number and receive your download link within 2 hours.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT PAGE ══════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero"><h1>📧 <span>Contact</span> Us</h1><p>Have a question, want to request a topic, or report a broken link? We're here to help.</p></div>
+  <div class="page-main">
+    <div class="about-wrap">
+      <div class="contact-form">
+        <h3 style="margin-top:0;margin-bottom:18px">Send us a message</h3>
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="e.g. Ayesha Khan"></div>
+        <div class="form-group"><label>Email or WhatsApp Number</label><input type="text" placeholder="e.g. ayesha@email.com or 0312-XXXXXXX"></div>
+        <div class="form-group"><label>Subject</label>
+          <select><option>General Question</option><option>Request a Topic / Notes</option><option>Report Broken Link</option><option>Premium / Payment Issue</option><option>Admission Help</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Type your message here..."></textarea></div>
+        <button class="form-submit" onclick="showToast('✅ Message sent! We will reply within 24 hours.')">Send Message</button>
+      </div>
+      <h3>Other Ways to Reach Us</h3>
+      <p>📱 <strong>WhatsApp:</strong> 0312-XXXXXXX (fastest response — usually within 2 hours)</p>
+      <p>📘 <strong>Facebook:</strong> facebook.com/NurseWayPK</p>
+      <p>📸 <strong>Instagram:</strong> @NurseWayPK</p>
+      <p>📧 <strong>Email:</strong> hello@nurseway.pk</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="cursor:default">
+          <div class="logo-box">🩺</div>
+          <div><div class="logo-name" style="color:#fff">NurseWay<span class="pk">.pk</span></div><div class="logo-sub" style="color:rgba(255,255,255,.45)">Pakistan's Nursing Education Hub</div></div>
+        </div>
+        <p>Pakistan's most trusted platform for nursing students. Free notes, past papers, admissions updates, and premium study material for BSN, Post-RN, and Diploma nursing programs.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Study Material</h4>
+        <ul>
+          <li><button onclick="goTo('notes')">Anatomy Notes</button></li>
+          <li><button onclick="goTo('notes')">Pharmacology PDF</button></li>
+          <li><button onclick="goTo('notes')">Physiology Notes</button></li>
+          <li><button onclick="goTo('notes')">Med-Surgical</button></li>
+          <li><button onclick="goTo('notes')">PPT Slides</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><button onclick="goTo('admissions')">BSN Admissions</button></li>
+          <li><button onclick="goTo('papers')">Past Papers</button></li>
+          <li><button onclick="goTo('blog')">NLE Preparation</button></li>
+          <li><button onclick="goTo('premium')">Premium Plans</button></li>
+          <li><button onclick="goTo('contact')">Request a Topic</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">📱 WhatsApp Channel</a></li>
+          <li><a href="#">📘 Facebook Group</a></li>
+          <li><a href="#">📸 Instagram</a></li>
+          <li><button onclick="goTo('contact')">📧 Contact Us</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2025 NurseWay.pk — All rights reserved</span>
+      <span>Made with ❤️ for nursing students across Pakistan 🇵🇰</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="#" onclick="showToast('Opening WhatsApp channel...');return false" title="Join WhatsApp Channel">💬</a>
+<div class="toast" id="toast"></div>
+
+<script>
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  var nb = document.getElementById('nav-' + page);
+  if (nb) nb.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleMenu() {
+  var m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+function setFilter(el) {
+  el.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function doSearch() {
+  var q = document.getElementById('heroSearch').value.trim();
+  if (q) { showToast('Searching for: ' + q); goTo('notes'); }
+}
+
+function goToSearch(term) {
+  document.getElementById('heroSearch').value = term;
+  goTo('notes');
+  showToast('Showing results for: ' + term);
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
